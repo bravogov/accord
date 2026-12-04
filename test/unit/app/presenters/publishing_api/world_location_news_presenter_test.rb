@@ -32,7 +32,7 @@ class PublishingApi::WorldLocationNewsPresenterTest < ActiveSupport::TestCase
       locale: "en",
       publishing_app: Whitehall::PublishingApp::WHITEHALL,
       redirects: [],
-      description: "Updates, news and events from the UK government in Aardistan",
+      description: "Updates, news and events from the United Hampshire Government in Aardistan",
       details: {
         ordered_featured_links: [
           {
