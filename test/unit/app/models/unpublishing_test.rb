@@ -182,31 +182,50 @@ class UnpublishingTest < ActiveSupport::TestCase
     assert_equal ["must be provided to redirect the document"], unpublishing.errors[:alternative_url]
   end
 
-  test "unpublishing_reason is valid if the reason is Archived" do
-    unpublishing = build(:unpublishing, unpublishing_reason: UnpublishingReason::Archived)
+  test "archived unpublishing requires a verified archive record URL" do
+    unpublishing = build(:unpublishing, unpublishing_reason: UnpublishingReason::Archived, alternative_url: nil)
 
-    assert unpublishing.valid?
+    assert_not unpublishing.valid?
+    assert_includes unpublishing.errors[:alternative_url], "must link to an existing United Hampshire National Archives record"
   end
 
-  test "#archived_url returns the localised URL for The National Archives" do
-    edition = create(:detailed_guide, :draft)
-    unpublishing = build(
-      :unpublishing,
-      edition:,
-      unpublishing_reason: UnpublishingReason::Archived,
-    )
+  test "archived unpublishing accepts the specified United Hampshire National Archives record URL" do
+    archived_record = "https://nationalarchives.gov.uhrblx.com/records/example-archived-publication"
+    unpublishing = build(:unpublishing, unpublishing_reason: UnpublishingReason::Archived, alternative_url: archived_record)
 
-    stub_request(:head, unpublishing.archived_url)
-      .to_return(status: 200, body: "", headers: {})
+    assert unpublishing.valid?
+    assert_equal archived_record, unpublishing.archived_url
+    assert_equal archived_record, unpublishing.alternative_path
+  end
 
-    assert_equal "https://webarchive.nationalarchives.gov.uk/ukgwa/https://www.gov.uk#{unpublishing.document_path}", unpublishing.archived_url
+  test "archived unpublishing rejects UK archives and other unrelated destinations" do
+    [
+      "https://webarchive.nationalarchives.gov.uk/ukgwa/https://www.gov.uk/government/example",
+      "https://www.gov.uhrblx.com/government/example",
+      "https://nationalarchives.gov.uhrblx.com/",
+      "http://nationalarchives.gov.uhrblx.com/records/example",
+      "https://nationalarchives.gov.uhrblx.com.evil.example/records/example",
+      "https://someone@nationalarchives.gov.uhrblx.com/records/example",
+    ].each do |url|
+      unpublishing = build(:unpublishing, unpublishing_reason: UnpublishingReason::Archived, alternative_url: url)
+      assert_not unpublishing.valid?, "Archive must reject: #{url}"
+    end
+  end
+
+  test "archive record URLs are not fabricated or modified for translations" do
+    archive_url = "https://nationalarchives.gov.uhrblx.com/records/example-publication"
+    unpublishing = build(:unpublishing, unpublishing_reason: UnpublishingReason::Archived, alternative_url: archive_url)
 
     with_locale(:cy) do
-      stub_request(:head, unpublishing.archived_url)
-        .to_return(status: 200, body: "", headers: {})
-
-      assert_equal "https://webarchive.nationalarchives.gov.uk/ukgwa/https://www.gov.uk#{unpublishing.document_path}.cy", unpublishing.archived_url
+      assert_equal archive_url, unpublishing.archived_url
+      assert_equal archive_url, unpublishing.alternative_path
     end
+  end
+
+  test "archived URL is nil for another unpublishing reason" do
+    unpublishing = build(:unpublishing, unpublishing_reason: UnpublishingReason::PublishedInError)
+
+    assert_nil unpublishing.archived_url
   end
 
   test "always redirects if the reason is Consolidated" do
