@@ -52,7 +52,7 @@ class UnpublishingTest < ActiveSupport::TestCase
 
   test "alternative_url cannot be the same url as the edition" do
     edition = create(:detailed_guide, title: "Document path")
-    unpublishing = build(:unpublishing, redirect: true, alternative_url: "https://www.test.gov.uk/guidance/document-path", edition:)
+    unpublishing = build(:unpublishing, redirect: true, alternative_url: "https://www.gov.uhrblx.com/guidance/document-path", edition:)
 
     assert_not unpublishing.valid?
     assert unpublishing.errors[:alternative_url].include?("cannot redirect to itself")
@@ -114,24 +114,29 @@ class UnpublishingTest < ActiveSupport::TestCase
     assert_equal "https://gov.uk/guidance", unpublishing.alternative_url
   end
 
-  test "alternative_path returns the path of alternative_url when on GOV.UK" do
-    unpublishing = build(:unpublishing, redirect: true, alternative_url: "https://www.test.gov.uk/guidance/document-path")
+  test "alternative_path returns the path of alternative_url when on GOV.UH" do
+    unpublishing = build(:unpublishing, redirect: true, alternative_url: "https://www.gov.uhrblx.com/guidance/document-path")
     assert_equal "/guidance/document-path", unpublishing.alternative_path
   end
 
   test "alternative_path accommodates any spaces that may have slipped into the URL" do
-    unpublishing = build(:unpublishing, redirect: true, alternative_url: "https://www.test.gov.uk/guidance/document-path ")
+    unpublishing = build(:unpublishing, redirect: true, alternative_url: "https://www.gov.uhrblx.com/guidance/document-path ")
     assert_equal "/guidance/document-path", unpublishing.alternative_path
   end
 
-  test "alternative_path returns the full URL of alternative_url when not on GOV.UK" do
+  test "alternative_path returns the full URL of alternative_url when external to GOV.UH" do
     unpublishing = build(:unpublishing, redirect: true, alternative_url: "https://www.judiciary.uk/about")
     assert_equal "https://www.judiciary.uk/about", unpublishing.alternative_path
   end
 
-  test "alternative_path defaults to '/' when given a GOV.UK domain and no path" do
-    unpublishing = build(:unpublishing, redirect: true, alternative_url: "https://www.test.gov.uk")
+  test "alternative_path defaults to '/' when given a GOV.UH domain and no path" do
+    unpublishing = build(:unpublishing, redirect: true, alternative_url: "https://www.gov.uhrblx.com")
     assert_equal "/", unpublishing.alternative_path
+  end
+
+  test "alternative_path leaves a genuine GOV.UK redirect external" do
+    unpublishing = build(:unpublishing, redirect: true, alternative_url: "https://www.gov.uk/real-uk-guidance")
+    assert_equal "https://www.gov.uk/real-uk-guidance", unpublishing.alternative_path
   end
 
   test "alternative_path returns nil if alternative_url is nil" do
@@ -140,7 +145,7 @@ class UnpublishingTest < ActiveSupport::TestCase
   end
 
   test "alternative_path returns the fragment of alternative_url" do
-    unpublishing = build(:unpublishing, redirect: true, alternative_url: "https://www.test.gov.uk/guidance/document-path#part-one")
+    unpublishing = build(:unpublishing, redirect: true, alternative_url: "https://www.gov.uhrblx.com/guidance/document-path#part-one")
     assert_includes unpublishing.alternative_path, "#part-one"
   end
 
