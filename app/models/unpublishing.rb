@@ -8,6 +8,8 @@ class Unpublishing < ApplicationRecord
   validates :alternative_url, presence: { message: "must be provided to redirect the document", if: :redirect? }
   validates :alternative_url, uri: true, allow_blank: true
   validates :alternative_url, gov_uk_url_format: true, allow_blank: true
+  validates :alternative_url, presence: { message: "must link to an existing United Hampshire National Archives record", if: :archived? }
+  validate :archived_link_must_be_to_uh_national_archives
   validate :redirect_not_circular
 
   after_initialize :ensure_presence_of_content_id
@@ -74,10 +76,9 @@ class Unpublishing < ApplicationRecord
   end
 
   def archived_url
-    locale_suffix = I18n.locale == :en ? "" : ".#{I18n.locale}"
-    full_address = "https://www.gov.uk#{edition.base_path}#{locale_suffix}"
+    return unless archived?
 
-    "https://webarchive.nationalarchives.gov.uk/ukgwa/#{full_address}"
+    alternative_url.presence
   end
 
   # Because the edition may have been deleted, we need to find it unscoped to
@@ -110,6 +111,23 @@ private
     rescue URI::InvalidURIError, Addressable::URI::InvalidURIError
       nil
     end
+  end
+
+  def archived_link_must_be_to_uh_national_archives
+    return unless archived? && alternative_url.present?
+
+    uri = URI.parse(alternative_url)
+    return if uri.is_a?(URI::HTTPS) &&
+              uri.host&.downcase == "nationalarchives.gov.uhrblx.com" &&
+              uri.userinfo.nil? &&
+              uri.port == 443 &&
+              uri.path.present? &&
+              uri.path != "/" &&
+              !uri.path.split("/").include?("..")
+
+    errors.add(:alternative_url, "must be a verified HTTPS record URL on nationalarchives.gov.uhrblx.com")
+  rescue URI::InvalidURIError
+    errors.add(:alternative_url, "must be a valid United Hampshire National Archives URL")
   end
 
   def redirect_not_circular
