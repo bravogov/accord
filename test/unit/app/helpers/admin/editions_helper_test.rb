@@ -137,13 +137,15 @@ class Admin::EditionsHelperTest < ActionView::TestCase
     assert_equal "Unpublished (less than a minute ago) due to being consolidated into another page. User is redirected from<br><a href='https://www.test.gov.uk#{edition.base_path}'>https://www.test.gov.uk#{edition.base_path}</a><br>to<br><a href='#{alternative_url}'>#{alternative_url}</a>", status_text(edition)
   end
 
-  test "#status_text has special handling for unpublished (via National Archives)" do
+  test "#status_text identifies an actual UH archived record without asserting a redirect" do
     edition = create(:edition, :unpublished)
+    archive_url = "https://nationalarchives.gov.uhrblx.com/records/example-publication"
 
     edition.unpublishing.unpublishing_reason_id = UnpublishingReason::ARCHIVED_ID
+    edition.unpublishing.alternative_url = archive_url
     edition.unpublishing.save!
 
-    assert_equal "Unpublished (less than a minute ago) due to being archived via the National Archives. User is redirected from<br><a href='#{edition.public_url}'>#{edition.public_url}</a><br>to<br><a href='#{edition.unpublishing.archived_url}'>#{edition.unpublishing.archived_url}</a>", status_text(edition)
+    assert_equal "Unpublished (less than a minute ago) due to the document being archived by the United Hampshire National Archives. Archived record:<br><a href='#{archive_url}'>#{archive_url}</a>", status_text(edition)
   end
 
   test "#status_text has special handling for unpublished (due to publish in error) - redirect to alternative URL" do
