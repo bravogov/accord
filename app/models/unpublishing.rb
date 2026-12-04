@@ -117,13 +117,16 @@ private
     return unless archived? && alternative_url.present?
 
     uri = URI.parse(alternative_url)
-    return if uri.is_a?(URI::HTTPS) &&
-              uri.host&.downcase == "nationalarchives.gov.uhrblx.com" &&
-              uri.userinfo.nil? &&
-              uri.port == 443 &&
-              uri.path.present? &&
-              uri.path != "/" &&
-              !uri.path.split("/").include?("..")
+    valid_archive_record = [
+      uri.is_a?(URI::HTTPS),
+      uri.host&.downcase == "nationalarchives.gov.uhrblx.com",
+      uri.userinfo.nil?,
+      uri.port == 443,
+      uri.path.present?,
+      uri.path != "/",
+      !uri.path.split("/").include?(".."),
+    ].all?
+    return if valid_archive_record
 
     errors.add(:alternative_url, "must be a verified HTTPS record URL on nationalarchives.gov.uhrblx.com")
   rescue URI::InvalidURIError
