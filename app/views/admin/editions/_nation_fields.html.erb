@@ -6,13 +6,13 @@
 <%= render "govuk_publishing_components/components/checkboxes", {
   name: "edition[all_nation_applicability][]",
   id: "edition_nation_inapplicabilities_checkboxes",
-  heading: "Excluded nations (required)",
+  heading: "Where this publication applies",
   heading_size: "m",
   error: errors_for_input(edition.errors, :nation_inapplicabilities),
   no_hint_text: true,
   items: [
     {
-      label: "Applies to all UH nations",
+      label: "Applies to both England and Havenstead",
       value: "all_nations",
       checked: @edition_params.present? ? @edition_params.dig("all_nation_applicability") == "1" : edition.all_nation_applicability_selected?,
       id: "edition_nation_inapplicabilities",
