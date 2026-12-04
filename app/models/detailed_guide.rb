@@ -135,7 +135,7 @@ private
 
     begin
       parsed_url = URI.parse(url.strip)
-      url_is_invalid = !["gov.uk", "www.gov.uk"].include?(parsed_url.host)
+      url_is_invalid = !GovUkUrlFormatValidator.proper_gov_uh_host?(parsed_url.host&.downcase)
       url_is_invalid ? nil : parsed_url.path
     rescue URI::InvalidURIError
       nil
