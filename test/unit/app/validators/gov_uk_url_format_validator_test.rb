@@ -61,26 +61,31 @@ class GovUkUrlFormatValidatorTest < ActiveSupport::TestCase
     assert_not model.valid?
   end
 
-  test "`can_be_converted_to_relative_path?` matches only 'proper' GOV.UK URLs" do
-    # Production
-    assert GovUkUrlFormatValidator.can_be_converted_to_relative_path?("https://gov.uk/some-path")
-    assert GovUkUrlFormatValidator.can_be_converted_to_relative_path?("http://gov.uk/some-path")
-    assert GovUkUrlFormatValidator.can_be_converted_to_relative_path?("https://www.gov.uk/some-path")
-    assert GovUkUrlFormatValidator.can_be_converted_to_relative_path?("http://www.gov.uk/some-path")
-    # Test environments
-    assert GovUkUrlFormatValidator.can_be_converted_to_relative_path?("https://www.integration.publishing.service.gov.uk/some-path")
-    assert GovUkUrlFormatValidator.can_be_converted_to_relative_path?("https://www.staging.publishing.service.gov.uk/some-path")
-    assert GovUkUrlFormatValidator.can_be_converted_to_relative_path?("http://www.integration.publishing.service.gov.uk/some-path")
-    assert GovUkUrlFormatValidator.can_be_converted_to_relative_path?("http://www.staging.publishing.service.gov.uk/some-path")
-    assert GovUkUrlFormatValidator.can_be_converted_to_relative_path?("https://integration.publishing.service.gov.uk/some-path")
-    assert GovUkUrlFormatValidator.can_be_converted_to_relative_path?("https://staging.publishing.service.gov.uk/some-path")
-    assert GovUkUrlFormatValidator.can_be_converted_to_relative_path?("http://integration.publishing.service.gov.uk/some-path")
-    assert GovUkUrlFormatValidator.can_be_converted_to_relative_path?("http://staging.publishing.service.gov.uk/some-path")
-    # Local environments
-    assert GovUkUrlFormatValidator.can_be_converted_to_relative_path?("http://www.test.gov.uk/some-path")
-    assert GovUkUrlFormatValidator.can_be_converted_to_relative_path?("http://www.dev.gov.uk/some-path")
-    assert GovUkUrlFormatValidator.can_be_converted_to_relative_path?("http://test.gov.uk/some-path")
-    assert GovUkUrlFormatValidator.can_be_converted_to_relative_path?("http://dev.gov.uk/some-path")
+  test "recognises GOV.UH public and approved external redirect targets" do
+    model = @klass.new(url: "https://www.gov.uhrblx.com/some-path")
+    assert model.valid?
+
+    model.url = "https://gov.uhrblx.com/some-path"
+    assert model.valid?
+
+    model.url = "https://legislation.gov.uhrblx.com/acts"
+    assert model.valid?
+
+    model.url = "https://www.gov.uk/guidance/real-uk-law"
+    assert model.valid?
+
+    model.url = "https://whitehall-admin.publishing.service.gov.uhrblx.com/admin"
+    assert_not model.valid?
+  end
+
+  test "`can_be_converted_to_relative_path?` matches only the GOV.UH public site" do
+    assert GovUkUrlFormatValidator.can_be_converted_to_relative_path?("https://gov.uhrblx.com/some-path")
+    assert GovUkUrlFormatValidator.can_be_converted_to_relative_path?("http://www.gov.uhrblx.com/some-path")
+
+    assert_not GovUkUrlFormatValidator.can_be_converted_to_relative_path?("https://www.gov.uk/some-path")
+    assert_not GovUkUrlFormatValidator.can_be_converted_to_relative_path?("https://legislation.gov.uhrblx.com/some-path")
+    assert_not GovUkUrlFormatValidator.can_be_converted_to_relative_path?("https://guidance.publishing.service.gov.uhrblx.com/some-path")
+    assert_not GovUkUrlFormatValidator.can_be_converted_to_relative_path?("https://whitehall-admin.publishing.service.gov.uhrblx.com/admin")
   end
 
   test "doesn't match other gov.uk subdomains" do
