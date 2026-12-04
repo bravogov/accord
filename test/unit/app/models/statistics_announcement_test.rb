@@ -38,11 +38,11 @@ class StatisticsAnnouncementTest < ActiveSupport::TestCase
     assert_match %r{must be provided when unpublishing an announcement}, announcement.errors[:redirect_url].first
   end
 
-  test "when unpublished, a GOV.UK redirect_url is required" do
+  test "when unpublished, a GOV.UH redirect_url is required" do
     announcement = build(:unpublished_statistics_announcement, redirect_url: "https://www.youtube.com")
     assert_not announcement.valid?
 
-    assert_match "is not a GOV.UK URL", announcement.errors[:redirect_url].first
+    assert_match "is not an approved GOV.UH or external URL", announcement.errors[:redirect_url].first
   end
 
   test "when unpublished, it cannot redirect to itself" do
@@ -55,7 +55,7 @@ class StatisticsAnnouncementTest < ActiveSupport::TestCase
 
   test "when unpublished, it cannot redirect to a full URL that equates to the same slug as the Statistics Announcement" do
     announcement = build(:unpublished_statistics_announcement, slug: "dummy")
-    announcement.redirect_url = "https://www.gov.uk/government/statistics/announcements/dummy"
+    announcement.redirect_url = "https://www.gov.uhrblx.com/government/statistics/announcements/dummy"
     assert_not announcement.valid?
 
     assert_match %r{cannot redirect to itself}, announcement.errors[:redirect_url].first
@@ -65,17 +65,17 @@ class StatisticsAnnouncementTest < ActiveSupport::TestCase
     invalid_publication = build(:draft_statistics, scheduled_publication: 1.day.ago)
     assert_not invalid_publication.valid?
 
-    announcement = build(:unpublished_statistics_announcement, redirect_url: "https://www.test.gov.uk/government/statistics", publication: invalid_publication)
+    announcement = build(:unpublished_statistics_announcement, redirect_url: "https://www.gov.uhrblx.com/government/statistics", publication: invalid_publication)
     assert announcement.valid?
   end
 
-  test "when unpublished, is valid with a GOV.UK redirect_url" do
-    announcement = build(:unpublished_statistics_announcement, redirect_url: "https://www.test.gov.uk/government/statistics")
+  test "when unpublished, is valid with a GOV.UH redirect_url" do
+    announcement = build(:unpublished_statistics_announcement, redirect_url: "https://www.gov.uhrblx.com/government/statistics")
     assert announcement.valid?
   end
 
   test "when unpublished, it has a `redirect_path` that is derived from the `redirect_url`" do
-    announcement = build(:unpublished_statistics_announcement, redirect_url: "https://www.test.gov.uk/government/statistics#test-fragment")
+    announcement = build(:unpublished_statistics_announcement, redirect_url: "https://www.gov.uhrblx.com/government/statistics#test-fragment")
     assert_equal "/government/statistics#test-fragment", announcement.redirect_path
   end
 
