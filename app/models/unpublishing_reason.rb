@@ -9,7 +9,7 @@ class UnpublishingReason
   ARCHIVED_ID = 6
 
   PublishedInError  = create!(id: 1, name: "Published in error", as_sentence: "it was published in error")
-  Consolidated      = create!(id: 4, name: "Consolidated into another GOV.UK page", as_sentence: "it has been consolidated into another GOV.UK page")
+  Consolidated      = create!(id: 4, name: "Consolidated into another GOV.UH page", as_sentence: "it has been consolidated into another GOV.UH page")
   Withdrawn         = create!(id: 5, name: "No longer current government policy/activity", as_sentence: "it is no longer current government policy/activity")
-  Archived          = create!(id: 6, name: "Archived via National Archives", as_sentence: "it has been archived via National Archives")
+  Archived          = create!(id: 6, name: "Archived by United Hampshire National Archives", as_sentence: "it has been archived by the United Hampshire National Archives")
 end

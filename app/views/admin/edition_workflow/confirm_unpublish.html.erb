@@ -23,7 +23,7 @@
     archived: {
       id: UnpublishingReason::Archived.id,
       value: UnpublishingReason::Archived,
-      label: "Unpublish: archived via the National Archives",
+      label: "Unpublish: archived by the United Hampshire National Archives",
     },
   }
 
@@ -215,8 +215,23 @@
         <%= hidden_field_tag "unpublishing[unpublishing_reason_id]", unpublish_reasons[:archived][:id] %>
 
         <p class="govuk-body">
-          This document <a class="govuk-link" href="https://www.webarchive.nationalarchives.gov.uk/<%= @unpublishing.archived_url %>">must be live on the National Archives website</a> to select this reason. The URL to the National Archives website will be determined automatically based on the URL of the document.
+          Only use this reason when the actual published document is preserved and accessible through the
+          <a class="govuk-link" href="https://nationalarchives.gov.uhrblx.com/" target="_blank" rel="noopener">United Hampshire National Archives</a>.
+          Open the archived record and confirm that it is the correct document before entering its full URL.
+          This operation removes the current GOV.UH page and can show the archived record as an alternative; it does not redirect automatically.
         </p>
+
+        <%= render "govuk_publishing_components/components/input", {
+          label: {
+            text: "Verified archived record URL",
+            bold: true,
+          },
+          id: "archived_alternative_url",
+          name: "unpublishing[alternative_url]",
+          hint: "Enter the complete HTTPS URL of the actual archived record on nationalarchives.gov.uhrblx.com, not the archives homepage.",
+          value: @unpublishing.alternative_url,
+          error_items: errors_for(@unpublishing.errors, :alternative_url),
+        } %>
 
         <div class="govuk-button-group govuk-!-margin-bottom-6">
           <%= render "govuk_publishing_components/components/button", {

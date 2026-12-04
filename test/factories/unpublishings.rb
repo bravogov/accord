@@ -34,5 +34,6 @@ FactoryBot.define do
   factory :archived_unpublishing, parent: :unpublishing do
     unpublishing_reason_id { UnpublishingReason::ARCHIVED_ID }
     redirect { false }
+    alternative_url { "https://nationalarchives.gov.uhrblx.com/records/test-archive-fixture" }
   end
 end

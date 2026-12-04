@@ -175,13 +175,13 @@ module Admin::EditionsHelper
         reason = if consolidated
                    "being consolidated into another page"
                  elsif archived
-                   "being archived via the National Archives"
+                   "the document being archived by the United Hampshire National Archives"
                  else
                    "being published in error"
                  end
         details = ""
         if archived
-          details = " User is redirected from<br><a href='#{Whitehall.public_root}#{edition.base_path}'>#{Whitehall.public_root}#{edition.base_path}</a><br>to<br><a href='#{edition.unpublishing.archived_url}'>#{edition.unpublishing.archived_url}</a>"
+          details = " Archived record:<br><a href='#{edition.unpublishing.archived_url}'>#{edition.unpublishing.archived_url}</a>" if edition.unpublishing.archived_url.present?
         elsif consolidated || edition.unpublishing.redirect
           details = " User is redirected from<br><a href='#{Whitehall.public_root}#{edition.base_path}'>#{Whitehall.public_root}#{edition.base_path}</a><br>to<br><a href='#{edition.unpublishing.alternative_url}'>#{edition.unpublishing.alternative_url}</a>"
         else
