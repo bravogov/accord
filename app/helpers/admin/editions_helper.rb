@@ -175,7 +175,7 @@ module Admin::EditionsHelper
         reason = if consolidated
                    "being consolidated into another page"
                  elsif archived
-                   "archived by the United Hampshire National Archives"
+                   "the document being archived by the United Hampshire National Archives"
                  else
                    "being published in error"
                  end
