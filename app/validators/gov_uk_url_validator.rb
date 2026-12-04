@@ -16,14 +16,17 @@ class GovUkUrlValidator < ActiveModel::Validator
 
   def validate_public_gov_uh_url(record)
     uri = record.parsed_url
-    return if uri.is_a?(URI::HTTPS) &&
-              GOV_UH_PUBLIC_HOSTS.include?(uri.host&.downcase) &&
-              uri.userinfo.nil? &&
-              uri.port == 443 &&
-              uri.path.present? &&
-              uri.path.start_with?("/") &&
-              uri.path != "/" &&
-              !uri.path.split("/").include?("..")
+    valid_public_url = [
+      uri.is_a?(URI::HTTPS),
+      GOV_UH_PUBLIC_HOSTS.include?(uri.host&.downcase),
+      uri.userinfo.nil?,
+      uri.port == 443,
+      uri.path.present?,
+      uri.path.start_with?("/"),
+      uri.path != "/",
+      !uri.path.split("/").include?(".."),
+    ].all?
+    return if valid_public_url
 
     raise URI::InvalidURIError
   end
