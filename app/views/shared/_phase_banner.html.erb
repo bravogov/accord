@@ -18,9 +18,9 @@
   <%= render "govuk_publishing_components/components/phase_banner", {
       id: "feedback_banner",
       phase: "Feedback",
-      message: mail_to(
-        "publishing-service-feedback@digital.cabinet-office.gov.uk",
-        "Give feedback on the recent changes to Accord",
+      message: link_to(
+        "Give feedback on GOV.UH publishing",
+        "https://support.publishing.service.gov.uhrblx.com/content_advice",
         {
           class: "govuk-link",
         },

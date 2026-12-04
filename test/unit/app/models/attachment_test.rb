@@ -8,7 +8,16 @@ class AttachmentTest < ActiveSupport::TestCase
 
     output = attachment.publishing_api_details
     assert_equal output.keys,
-                 %i[attachment_type id title url accessible alternative_format_contact_email content_type filename assets]
+                 %i[attachment_type id title url accessible content_type filename assets]
+  end
+
+  test ".publishing_api_details uses the verified organisation alternative-format contact" do
+    email_address = "accessible.formats@example.com"
+    organisation = build(:organisation, alternative_format_contact_email: email_address)
+    attachment = build(:file_attachment, attachable: build(:publication, alternative_format_provider: organisation))
+
+    output = attachment.publishing_api_details
+    assert_equal email_address, output[:alternative_format_contact_email]
   end
 
   test ".publishing_api_details includes publication attachment details for " \

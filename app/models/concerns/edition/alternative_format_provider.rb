@@ -21,7 +21,7 @@ module Edition::AlternativeFormatProvider
   end
 
   def default_alternative_format_contact_email
-    "govuk-feedback@digital.cabinet-office.gov.uk"
+    nil # Alternative-format contact must be supplied by the responsible organisation
   end
 
 private
