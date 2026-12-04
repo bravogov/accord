@@ -152,7 +152,7 @@ Then(/^I should see "([^"]*)" in the list for the collection group "([^"]*)"$/) 
   expect(documents).to include document_title
 end
 
-And(/^a GovUK Url exists "([^"]*)" with title "([^"]*)"$/) do |url, title|
+And(/^a GOV.UH URL exists "([^"]*)" with title "([^"]*)"$/) do |url, title|
   base_path = URI.parse(url).path
   content_id = SecureRandom.uuid
 

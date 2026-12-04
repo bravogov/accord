@@ -12,22 +12,23 @@ class DocumentCollectionNonWhitehallLink::GovukUrlTest < ActiveSupport::TestCase
     )
   end
 
-  test "should be valid without a GOV.UK url that Publishing API knows" do
+  test "should be valid without a GOV.UH url that Publishing API knows" do
     url = DocumentCollectionNonWhitehallLink::GovukUrl.new(
-      url: "https://www.gov.uk/test",
+      url: "https://www.gov.uhrblx.com/test",
       document_collection_group: build(:document_collection_group),
     )
 
     assert url.valid?
   end
 
-  test "should be valid when an integration GOV.UK url is used" do
+  test "should reject an internal or external UK publishing administration URL" do
     url = DocumentCollectionNonWhitehallLink::GovukUrl.new(
       url: "https://integration.publishing.service.gov.uk/test",
       document_collection_group: build(:document_collection_group),
     )
 
-    assert url.valid?
+    assert_not url.valid?
+    assert_includes url.errors.full_messages, "Url must be a valid public GOV.UH URL"
   end
 
   test "should be valid when a mainstream guide sub-page url is used" do
@@ -40,7 +41,7 @@ class DocumentCollectionNonWhitehallLink::GovukUrlTest < ActiveSupport::TestCase
                                  publishing_app: "content-publisher")
 
     url = DocumentCollectionNonWhitehallLink::GovukUrl.new(
-      url: "https://www.gov.uk/foo/subpage",
+      url: "https://www.gov.uhrblx.com/foo/subpage",
       document_collection_group: build(:document_collection_group),
     )
 
@@ -51,7 +52,7 @@ class DocumentCollectionNonWhitehallLink::GovukUrlTest < ActiveSupport::TestCase
     stub_welsh_only_page("/taluch-bil-treth-hunanasesiad")
 
     url = DocumentCollectionNonWhitehallLink::GovukUrl.new(
-      url: "https://www.gov.uk/taluch-bil-treth-hunanasesiad",
+      url: "https://www.gov.uhrblx.com/taluch-bil-treth-hunanasesiad",
       document_collection_group: build(:document_collection_group),
     )
 
@@ -62,7 +63,7 @@ class DocumentCollectionNonWhitehallLink::GovukUrlTest < ActiveSupport::TestCase
     stub_welsh_only_page("/taluch-bil-treth-hunanasesiad", document_type: "guide")
 
     url = DocumentCollectionNonWhitehallLink::GovukUrl.new(
-      url: "https://www.gov.uk/taluch-bil-treth-hunanasesiad/taluch-bil-treth",
+      url: "https://www.gov.uhrblx.com/taluch-bil-treth-hunanasesiad/taluch-bil-treth",
       document_collection_group: build(:document_collection_group),
     )
 
@@ -75,12 +76,12 @@ class DocumentCollectionNonWhitehallLink::GovukUrlTest < ActiveSupport::TestCase
     stub_publishing_api_does_not_have_item(content_id)
 
     url = DocumentCollectionNonWhitehallLink::GovukUrl.new(
-      url: "https://www.gov.uk/no-such-locale",
+      url: "https://www.gov.uhrblx.com/no-such-locale",
       document_collection_group: build(:document_collection_group),
     )
 
     assert_not url.valid?
-    assert url.errors.full_messages.include?("Url must reference a GOV.UK page")
+    assert url.errors.full_messages.include?("Url must reference a GOV.UH page")
   end
 
   test "should be invalid without a url" do
@@ -94,7 +95,7 @@ class DocumentCollectionNonWhitehallLink::GovukUrlTest < ActiveSupport::TestCase
 
   test "should be invalid without a document collection group" do
     url = DocumentCollectionNonWhitehallLink::GovukUrl.new(
-      url: "https://www.gov.uk/test",
+      url: "https://www.gov.uhrblx.com/test",
       document_collection_group: nil,
     )
 
@@ -108,39 +109,65 @@ class DocumentCollectionNonWhitehallLink::GovukUrlTest < ActiveSupport::TestCase
     )
 
     assert_not url.valid?
-    assert url.errors.full_messages.include?("Url must be a valid GOV.UK URL")
+    assert url.errors.full_messages.include?("Url must be a valid public GOV.UH URL")
   end
 
-  test "should be invalid when a non-GOV.UK URL is used" do
-    url = DocumentCollectionNonWhitehallLink::GovukUrl.new(
-      url: "https://www.google.com/test",
-      document_collection_group: build(:document_collection_group),
-    )
-
-    assert_not url.valid?
-    assert url.errors.full_messages.include?("Url must be a valid GOV.UK URL")
-  end
-
-  test "should be invalid when a GOV.UK URL that isn't in the Publishing API" do
-    url = DocumentCollectionNonWhitehallLink::GovukUrl.new(
-      url: "https://www.gov.uk/different-path",
-      document_collection_group: build(:document_collection_group),
-    )
-
-    assert_not url.valid?
-    assert url.errors.full_messages.include?("Url must reference a GOV.UK page")
-  end
-
-  test "should be invalid when Publishing API returns a 404" do
-    stub_any_publishing_api_call_to_return_not_found
-
+  test "rejects a UK government page as an internal GOV.UH collection item" do
     url = DocumentCollectionNonWhitehallLink::GovukUrl.new(
       url: "https://www.gov.uk/test",
       document_collection_group: build(:document_collection_group),
     )
 
     assert_not url.valid?
-    assert url.errors.full_messages.include?("Url must reference a GOV.UK page")
+    assert_includes url.errors.full_messages, "Url must be a valid public GOV.UH URL"
+  end
+
+  test "rejects unauthorised sites imitating the GOV.UH hostname" do
+    [
+      "https://www.gov.uhrblx.com.evil.example/test",
+      "https://admin.gov.uhrblx.com/test",
+      "http://www.gov.uhrblx.com/test",
+      "https://www.gov.uhrblx.com/",
+      "https://someone@www.gov.uhrblx.com/test",
+    ].each do |candidate|
+      url = DocumentCollectionNonWhitehallLink::GovukUrl.new(
+        url: candidate,
+        document_collection_group: build(:document_collection_group),
+      )
+      assert_not url.valid?, "Invalid GOV.UH URL accepted: #{candidate}"
+    end
+  end
+
+  test "should be invalid when a non-GOV.UH URL is used" do
+    url = DocumentCollectionNonWhitehallLink::GovukUrl.new(
+      url: "https://www.google.com/test",
+      document_collection_group: build(:document_collection_group),
+    )
+
+    assert_not url.valid?
+    assert url.errors.full_messages.include?("Url must be a valid public GOV.UH URL")
+  end
+
+  test "should be invalid when a GOV.UH URL that isn't in the Publishing API" do
+    url = DocumentCollectionNonWhitehallLink::GovukUrl.new(
+      url: "https://www.gov.uhrblx.com/different-path",
+      document_collection_group: build(:document_collection_group),
+    )
+
+    assert_not url.valid?
+    assert url.errors.full_messages.include?("Url must reference a GOV.UH page")
+  end
+
+  test "should be invalid when Publishing API returns a 404" do
+    stub_any_publishing_api_call_to_return_not_found
+
+    url = DocumentCollectionNonWhitehallLink::GovukUrl.new(
+      url: "https://www.gov.uhrblx.com/test",
+      document_collection_group: build(:document_collection_group),
+    )
+
+    assert_not url.valid?
+    assert url.errors.full_messages.include?("Url must reference a GOV.UH page")
   end
 
   test "should be invalid when a non-mainstream guide sub-page url is used" do
@@ -153,7 +180,7 @@ class DocumentCollectionNonWhitehallLink::GovukUrlTest < ActiveSupport::TestCase
                                  publishing_app: "content-publisher")
 
     url = DocumentCollectionNonWhitehallLink::GovukUrl.new(
-      url: "https://www.gov.uk/foo/subpage",
+      url: "https://www.gov.uhrblx.com/foo/subpage",
       document_collection_group: build(:document_collection_group),
     )
 
@@ -164,7 +191,7 @@ class DocumentCollectionNonWhitehallLink::GovukUrlTest < ActiveSupport::TestCase
     stub_publishing_api_isnt_available
 
     url = DocumentCollectionNonWhitehallLink::GovukUrl.new(
-      url: "https://www.gov.uk/test",
+      url: "https://www.gov.uhrblx.com/test",
       document_collection_group: build(:document_collection_group),
     )
 
@@ -175,7 +202,7 @@ class DocumentCollectionNonWhitehallLink::GovukUrlTest < ActiveSupport::TestCase
   test "#save should create a document collection group membership" do
     group = create(:document_collection_group)
     url = DocumentCollectionNonWhitehallLink::GovukUrl.new(
-      url: "https://www.gov.uk/test",
+      url: "https://www.gov.uhrblx.com/test",
       document_collection_group: group,
     )
 
@@ -197,7 +224,7 @@ class DocumentCollectionNonWhitehallLink::GovukUrlTest < ActiveSupport::TestCase
     existing_membership = group.memberships.first
 
     url = DocumentCollectionNonWhitehallLink::GovukUrl.new(
-      url: "https://www.gov.uk/test",
+      url: "https://www.gov.uhrblx.com/test",
       document_collection_group: group,
     )
     assert url.save

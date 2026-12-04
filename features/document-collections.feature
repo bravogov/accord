@@ -35,9 +35,9 @@ Feature: Grouping documents into a collection
   Scenario: Adding and Removing a document to a group via URL
     Given a document collection "Collection" exists
     And the document collection "Collection" has a group with the heading "Group"
-    And a GovUK Url exists "https://www.gov.uk/document-1" with title "Document 1"
+    And a GOV.UH URL exists "https://www.gov.uhrblx.com/document-1" with title "Document 1"
     When I select to add a new document to the collection group "By URL"
-    And I add URL "https://www.gov.uk/document-1" to the document collection
+    And I add URL "https://www.gov.uhrblx.com/document-1" to the document collection
     Then I should see "Document 1" in the list for the collection group "Group"
     When I remove the document "Document 1" from the group
     Then I can see that "Document 1" has been removed from the group
@@ -73,9 +73,9 @@ Feature: Grouping documents into a collection
     And I search by "title" for "Document 1"
     And I add "Document 1" to the document collection
     Then I should see "Document 1" in the list for the collection group "Group"
-    Given a GovUK Url exists "https://www.gov.uk/document-2" with title "Document 2"
+    Given a GOV.UH URL exists "https://www.gov.uhrblx.com/document-2" with title "Document 2"
     When I select to add a new document to the collection group "By URL"
-    And I add URL "https://www.gov.uk/document-2" to the document collection
+    And I add URL "https://www.gov.uhrblx.com/document-2" to the document collection
     Then I should see "Document 2" in the list for the collection group "Group"
     Then I visit the Reorder document page
     And within the "Collection" "Group" I set the order of the documents to:
