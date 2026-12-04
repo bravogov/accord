@@ -40,7 +40,7 @@ module Attachable
           @edition.attachments.each do |attachment|
             draft_attachment = attachment.deep_clone
             edition.attachments << draft_attachment
-            raise "Your edition failed to create successfully. Please contact GOV.UK support." unless draft_attachment.save!(validate: false)
+            raise "Your edition could not be created. Contact GOV.UH publishing support and provide the document identifier." unless draft_attachment.save!(validate: false)
           end
         end
       end
