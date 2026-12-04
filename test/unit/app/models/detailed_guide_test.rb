@@ -96,8 +96,8 @@ class DetailedGuideTest < ActiveSupport::TestCase
   test "should return base paths for related mainstream content urls" do
     detailed_guide = build(
       :detailed_guide,
-      related_mainstream_content_url: "http://gov.uk/content",
-      additional_related_mainstream_content_url: "http://gov.uk/additional-content",
+      related_mainstream_content_url: "http://gov.uhrblx.com/content",
+      additional_related_mainstream_content_url: "http://gov.uhrblx.com/additional-content",
     )
 
     assert_equal detailed_guide.related_mainstream_base_path, "/content"
@@ -107,8 +107,8 @@ class DetailedGuideTest < ActiveSupport::TestCase
   test "should return stripped base_path's for related mainstream content urls" do
     detailed_guide = build(
       :detailed_guide,
-      related_mainstream_content_url: "http://gov.uk/suffix-whitespace  ",
-      additional_related_mainstream_content_url: "  http://gov.uk/prefix-whitespace",
+      related_mainstream_content_url: "http://gov.uhrblx.com/suffix-whitespace  ",
+      additional_related_mainstream_content_url: "  http://gov.uhrblx.com/prefix-whitespace",
     )
 
     assert_equal detailed_guide.related_mainstream_base_path, "/suffix-whitespace"
@@ -135,8 +135,8 @@ class DetailedGuideTest < ActiveSupport::TestCase
 
     detailed_guide = build(
       :detailed_guide,
-      related_mainstream_content_url: "http://www.gov.uk/mainstream-content",
-      additional_related_mainstream_content_url: "http://www.gov.uk/another-mainstream-content",
+      related_mainstream_content_url: "http://www.gov.uhrblx.com/mainstream-content",
+      additional_related_mainstream_content_url: "http://www.gov.uhrblx.com/another-mainstream-content",
     )
 
     detailed_guide.save!
@@ -149,8 +149,8 @@ class DetailedGuideTest < ActiveSupport::TestCase
 
     detailed_guide = build(
       :detailed_guide,
-      related_mainstream_content_url: "http://www.gov.uk/content-missing-from-publishing-api",
-      additional_related_mainstream_content_url: "http://www.gov.uk/another-content-missing-from-publishing-api",
+      related_mainstream_content_url: "http://www.gov.uhrblx.com/content-missing-from-publishing-api",
+      additional_related_mainstream_content_url: "http://www.gov.uhrblx.com/another-content-missing-from-publishing-api",
     )
 
     assert_not detailed_guide.valid?
@@ -168,8 +168,8 @@ class DetailedGuideTest < ActiveSupport::TestCase
 
     create(
       :detailed_guide,
-      related_mainstream_content_url: "http://www.gov.uk/mainstream-content",
-      additional_related_mainstream_content_url: "http://www.gov.uk/another-mainstream-content",
+      related_mainstream_content_url: "http://www.gov.uhrblx.com/mainstream-content",
+      additional_related_mainstream_content_url: "http://www.gov.uhrblx.com/another-mainstream-content",
     )
 
     assert_equal 2, RelatedMainstream.count
@@ -186,8 +186,8 @@ class DetailedGuideTest < ActiveSupport::TestCase
     invalid_detailed_guide = build(
       :detailed_guide,
       title: nil,
-      related_mainstream_content_url: "http://www.gov.uk/mainstream-content",
-      additional_related_mainstream_content_url: "http://www.gov.uk/another-mainstream-content",
+      related_mainstream_content_url: "http://www.gov.uhrblx.com/mainstream-content",
+      additional_related_mainstream_content_url: "http://www.gov.uhrblx.com/another-mainstream-content",
     )
 
     # We cannot use save! here, because Edition::Identifiable
@@ -208,8 +208,8 @@ class DetailedGuideTest < ActiveSupport::TestCase
 
     detailed_guide = create(
       :detailed_guide,
-      related_mainstream_content_url: "http://www.gov.uk/mainstream-content",
-      additional_related_mainstream_content_url: "http://www.gov.uk/another-mainstream-content",
+      related_mainstream_content_url: "http://www.gov.uhrblx.com/mainstream-content",
+      additional_related_mainstream_content_url: "http://www.gov.uhrblx.com/another-mainstream-content",
     )
 
     assert_equal %w[9af50189-de1c-49af-a334-6b1d87b593a6 9dd9e077-ae45-45f6-ad9d-2a484e5ff312], detailed_guide.related_mainstream_content_ids
@@ -225,13 +225,13 @@ class DetailedGuideTest < ActiveSupport::TestCase
 
     create(
       :detailed_guide,
-      related_mainstream_content_url: "http://www.gov.uk/mainstream-content",
+      related_mainstream_content_url: "http://www.gov.uhrblx.com/mainstream-content",
     )
 
     detailed_guide = DetailedGuide.last
     # we want to mimic the behaviour of creating a detailed guide, then editing it. This clears the @content_ids array as it would do on a new page load.
 
-    detailed_guide.related_mainstream_content_url = "http://www.gov.uk/new-mainstream-content"
+    detailed_guide.related_mainstream_content_url = "http://www.gov.uhrblx.com/new-mainstream-content"
     detailed_guide.save!
 
     assert_equal 1, detailed_guide.related_mainstream_content_ids.count
@@ -247,7 +247,7 @@ class DetailedGuideTest < ActiveSupport::TestCase
 
     create(
       :detailed_guide,
-      related_mainstream_content_url: "http://www.gov.uk/mainstream-content",
+      related_mainstream_content_url: "http://www.gov.uhrblx.com/mainstream-content",
     )
 
     detailed_guide = DetailedGuide.last
