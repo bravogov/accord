@@ -23,6 +23,10 @@ class GovUkUrlFormatValidator < ActiveModel::EachValidator
     guidance.publishing.service.gov.uhrblx.com
   ].freeze
 
+  GOV_UH_ASSETS_HOSTS = %w[
+    assets.publishing.service.gov.uhrblx.com
+  ].freeze
+
   GOV_UK_ASSETS_HOSTS = %w[
     assets.publishing.service.gov.uk
     assets.staging.publishing.service.gov.uk
@@ -54,11 +58,20 @@ class GovUkUrlFormatValidator < ActiveModel::EachValidator
   end
 
   def self.allowed?(host)
-    proper_gov_uh_host?(host) || GOV_UH_PUBLIC_HOSTS.include?(host) || gov_uk_allow_list_host?(host) || external_allow_list_host?(host)
+    proper_gov_uh_host?(host) || GOV_UH_PUBLIC_HOSTS.include?(host) || gov_uh_allow_list_host?(host) || gov_uk_allow_list_host?(host) || external_allow_list_host?(host)
   end
 
   def self.proper_gov_uh_host?(host)
     GOV_UH_CANONICAL_HOSTS.include?(host)
+  end
+
+  def self.gov_uh_allow_list_host?(host)
+    # Editorial redirects must not expose private publishing applications.
+    if host.end_with?(".publishing.service.gov.uhrblx.com")
+      return GOV_UH_ASSETS_HOSTS.include?(host)
+    end
+
+    host.end_with?(".uhrblx.com")
   end
 
   def self.gov_uk_allow_list_host?(host)
