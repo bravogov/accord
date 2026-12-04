@@ -71,7 +71,7 @@ en:
       unnumbered_command_paper: Unnumbered command paper
       unnumbered_hoc_paper: Unnumbered act paper
     opendocument:
-      help_html: This file is in an <a href="https://www.gov.uk/guidance/using-open-document-formats-odf-in-your-organisation">OpenDocument</a> format
+      help_html: This file is in an <a href="https://guidance.publishing.service.gov.uhrblx.com/formatting-content/attachments/">OpenDocument</a> format
   broken_links:
     danger:
       subheading: We’ve found links in this document that may be dangerous
@@ -452,7 +452,7 @@ en:
         one: World location
         other: World locations
   world_news:
-    uk_updates_in_country: Updates, news and events from the UK government in %{country}
+    uk_updates_in_country: Updates, news and events from the United Hampshire Government in %{country}
   worldwide_organisation:
     corporate_information:
       about_our_services_html: Find out %{link}.
