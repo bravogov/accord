@@ -83,14 +83,14 @@ class Admin::EditionUnpublishingControllerTest < ActionController::TestCase
     put :update, params: { edition_id: edition.id,
                            unpublishing: {
                              explanation: "this used to say unpublished",
-                             alternative_url: "https://gov.uk/some-page",
+                             alternative_url: "https://www.gov.uhrblx.com/some-page",
                              redirect: "0",
                            } }
 
     assert_redirected_to @controller.admin_edition_path(edition)
     assert_equal "The unpublishing was updated", flash[:notice]
     assert_equal "this used to say unpublished", edition.unpublishing.reload.explanation
-    assert_equal "https://gov.uk/some-page", edition.unpublishing.reload.alternative_url
+    assert_equal "https://www.gov.uhrblx.com/some-page", edition.unpublishing.reload.alternative_url
     assert_equal false, edition.unpublishing.reload.redirect
   end
 
@@ -132,7 +132,7 @@ class Admin::EditionUnpublishingControllerTest < ActionController::TestCase
     put :update, params: { edition_id: edition.id,
                            unpublishing: {
                              explanation: "this used to say unpublished",
-                             alternative_url: "https://gov.uk/some-page",
+                             alternative_url: "https://www.gov.uhrblx.com/some-page",
                              redirect: "0",
                            } }
 

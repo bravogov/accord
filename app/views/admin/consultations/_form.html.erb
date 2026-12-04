@@ -1,5 +1,5 @@
 <div class="format-advice">
-  <p class="govuk-body"><strong>Use this format for:</strong> <%= link_to "Consultations", "https://www.gov.uk/guidance/content-design/content-types", class: "govuk-link" %> following the <%= link_to "consultation principles", "https://www.gov.uk/government/publications/consultation-principles-guidance", class: "govuk-link" %>.</p>
+  <p class="govuk-body"><strong>Use this format for:</strong> <%= link_to "Consultations", "https://guidance.publishing.service.gov.uhrblx.com/publish-update-retire-content/standard-content-types/consultations/", class: "govuk-link" %> following the <%= link_to "guidance on consultations", "https://www.gov.uk/government/publications/consultation-principles-guidance", class: "govuk-link" %>.</p>
   <p class="govuk-body">Do not use for calls for evidence. If you are not sure, ask your legal team before uploading your content.</p>
 </div>
 
@@ -191,7 +191,7 @@
         error_items: errors_for(edition.errors, :read_consultation_principles),
         items: [
           {
-            label: sanitize("We have considered the #{tag.a("consultation principles", href: 'https://www.gov.uk/government/publications/consultation-principles-guidance', class: 'govuk-link')}"),
+            label: sanitize("We have considered the #{tag.a("guidance on consultations", href: 'https://guidance.publishing.service.gov.uhrblx.com/publish-update-retire-content/standard-content-types/consultations/', class: 'govuk-link')}"),
             value: 1,
             checked: edition.read_consultation_principles,
           },

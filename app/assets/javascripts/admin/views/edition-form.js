@@ -83,9 +83,9 @@
           'app-view-edit-edition__speech-location--hidden'
         )
         deliveredByLabel.textContent = 'Writer (required)'
-        hasProfileRadioLabel.textContent = 'Writer has a profile on GOV.UK'
+        hasProfileRadioLabel.textContent = 'Writer has a profile on GOV.UH'
         noProfileRadioLabel.textContent =
-          'Writer does not have a profile on GOV.UK'
+          'Writer does not have a profile on GOV.UH'
         deliveredOnLabel.textContent = 'Written on'
         locationInput.value = ''
       } else {
@@ -93,9 +93,9 @@
           'app-view-edit-edition__speech-location--hidden'
         )
         deliveredByLabel.textContent = 'Speaker (required)'
-        hasProfileRadioLabel.textContent = 'Speaker has a profile on GOV.UK'
+        hasProfileRadioLabel.textContent = 'Speaker has a profile on GOV.UH'
         noProfileRadioLabel.textContent =
-          'Speaker does not have a profile on GOV.UK'
+          'Speaker does not have a profile on GOV.UH'
         deliveredOnLabel.textContent = 'Delivered on'
       }
     })

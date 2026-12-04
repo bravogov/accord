@@ -128,7 +128,7 @@ class Admin::EditionsHelperTest < ActionView::TestCase
   end
 
   test "#status_text has special handling for unpublished (due to consolidation)" do
-    alternative_url = "https://gov.uk/foo"
+    alternative_url = "https://www.gov.uhrblx.com/foo"
     edition = create(:edition, :unpublished)
 
     edition.unpublishing.alternative_url = alternative_url
@@ -147,7 +147,7 @@ class Admin::EditionsHelperTest < ActionView::TestCase
   end
 
   test "#status_text has special handling for unpublished (due to publish in error) - redirect to alternative URL" do
-    alternative_url = "https://gov.uk/foo"
+    alternative_url = "https://www.gov.uhrblx.com/foo"
     edition = create(:edition, :unpublished)
     edition.unpublishing.alternative_url = alternative_url
     edition.unpublishing.unpublishing_reason_id = UnpublishingReason::PUBLISHED_IN_ERROR_ID
@@ -183,7 +183,7 @@ class Admin::EditionsHelperTest < ActionView::TestCase
   end
 
   test "#status_text has special handling for unpublished (due to publish in error) - no explanation, but an alternative URL" do
-    alternative_url = "https://gov.uk/foo"
+    alternative_url = "https://www.gov.uhrblx.com/foo"
     edition = create(:edition, :unpublished)
 
     edition.unpublishing.unpublishing_reason_id = UnpublishingReason::PUBLISHED_IN_ERROR_ID
@@ -196,7 +196,7 @@ class Admin::EditionsHelperTest < ActionView::TestCase
   end
 
   test "#status_text has special handling for unpublished (due to publish in error) - explanation and an alternative URL provided" do
-    alternative_url = "https://gov.uk/foo"
+    alternative_url = "https://www.gov.uhrblx.com/foo"
     edition = create(:edition, :unpublished)
 
     edition.unpublishing.unpublishing_reason_id = UnpublishingReason::PUBLISHED_IN_ERROR_ID

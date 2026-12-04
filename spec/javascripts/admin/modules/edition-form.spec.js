@@ -77,10 +77,10 @@ describe('GOVUK.Modules.EditionForm', function () {
 
       expect(deliveredByLabel.textContent).toEqual('Writer (required)')
       expect(hasProfileRadioLabel.textContent).toEqual(
-        'Writer has a profile on GOV.UK'
+        'Writer has a profile on GOV.UH'
       )
       expect(noProfileRadioLabel.textContent).toEqual(
-        'Writer does not have a profile on GOV.UK'
+        'Writer does not have a profile on GOV.UH'
       )
       expect(deliveredOnLabel.textContent).toEqual('Written on')
       expect(locationDiv.classList[1]).toEqual(
@@ -119,10 +119,10 @@ describe('GOVUK.Modules.EditionForm', function () {
 
       expect(deliveredByLabel.textContent).toEqual('Speaker (required)')
       expect(hasProfileRadioLabel.textContent).toEqual(
-        'Speaker has a profile on GOV.UK'
+        'Speaker has a profile on GOV.UH'
       )
       expect(noProfileRadioLabel.textContent).toEqual(
-        'Speaker does not have a profile on GOV.UK'
+        'Speaker does not have a profile on GOV.UH'
       )
       expect(deliveredOnLabel.textContent).toEqual('Delivered on')
       expect(locationDiv.classList.length).toEqual(1)
@@ -295,9 +295,9 @@ describe('GOVUK.Modules.EditionForm', function () {
                 '<h2 class="govuk-fieldset__heading">Speaker (required)</h2>' +
              '</legend>' +
                '<input type="radio" name="speaker_radios" id="edition_role_appointment_speaker_on_govuk">' +
-               '<label for="edition_role_appointment_speaker_on_govuk">Speaker has a profile on GOV.UK</label>' +
+               '<label for="edition_role_appointment_speaker_on_govuk">Speaker has a profile on GOV.UH</label>' +
                '<input type="radio" name="speaker_radios" id="edition_role_appointment_speaker_not_on_govuk">' +
-               '<label for="edition_role_appointment_speaker_not_on_govuk">Speaker does not have a profile on GOV.UK</label>' +
+               '<label for="edition_role_appointment_speaker_not_on_govuk">Speaker does not have a profile on GOV.UH</label>' +
              '</div>' +
           '</fieldset>' +
         '</div>' +

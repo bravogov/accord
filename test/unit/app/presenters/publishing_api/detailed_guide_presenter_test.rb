@@ -149,8 +149,8 @@ class PublishingApi::DetailedGuidePresenterTest < ActiveSupport::TestCase
       title: "Some detailed guide",
       summary: "Some summary",
       body: "Some content",
-      related_mainstream_content_url: "http://www.gov.uk/mainstream-content",
-      additional_related_mainstream_content_url: "http://www.gov.uk/another-mainstream-content",
+      related_mainstream_content_url: "https://www.gov.uhrblx.com/mainstream-content",
+      additional_related_mainstream_content_url: "https://www.gov.uhrblx.com/another-mainstream-content",
     )
 
     presented_item = present(detailed_guide)
@@ -174,7 +174,7 @@ class PublishingApi::DetailedGuidePresenterTest < ActiveSupport::TestCase
       summary: "Some summary",
       body: "Some content",
       related_mainstream_content_title: "Lorem",
-      related_mainstream_content_url: "http://www.gov.uk/guidance/lorem?query=string",
+      related_mainstream_content_url: "https://www.gov.uhrblx.com/guidance/lorem?query=string",
     )
 
     presented_item = present(detailed_guide)

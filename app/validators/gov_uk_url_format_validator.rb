@@ -12,17 +12,19 @@ class GovUkUrlFormatValidator < ActiveModel::EachValidator
     .ukri.org
   ].freeze
 
-  GOV_UK_CANONICAL_HOSTS = %w[
-    gov.uk
-    www.gov.uk
-    staging.publishing.service.gov.uk
-    www.staging.publishing.service.gov.uk
-    integration.publishing.service.gov.uk
-    www.integration.publishing.service.gov.uk
-    test.gov.uk
-    www.test.gov.uk
-    dev.gov.uk
-    www.dev.gov.uk
+  GOV_UH_CANONICAL_HOSTS = %w[
+    gov.uhrblx.com
+    www.gov.uhrblx.com
+  ].freeze
+
+  GOV_UH_PUBLIC_HOSTS = %w[
+    legislation.gov.uhrblx.com
+    nationalarchives.gov.uhrblx.com
+    guidance.publishing.service.gov.uhrblx.com
+  ].freeze
+
+  GOV_UH_ASSETS_HOSTS = %w[
+    assets.publishing.service.gov.uhrblx.com
   ].freeze
 
   GOV_UK_ASSETS_HOSTS = %w[
@@ -36,13 +38,13 @@ class GovUkUrlFormatValidator < ActiveModel::EachValidator
     return if host.blank?
 
     unless self.class.allowed?(host)
-      record.errors.add(attribute, options[:message] || "is not a GOV.UK URL")
+      record.errors.add(attribute, options[:message] || "is not an approved GOV.UH or external URL")
     end
   end
 
   def self.can_be_converted_to_relative_path?(value)
     host = host_for(value)
-    host.present? && proper_gov_uk_host?(host)
+    host.present? && proper_gov_uh_host?(host)
   end
 
   def self.host_for(value)
@@ -56,11 +58,20 @@ class GovUkUrlFormatValidator < ActiveModel::EachValidator
   end
 
   def self.allowed?(host)
-    proper_gov_uk_host?(host) || gov_uk_allow_list_host?(host) || external_allow_list_host?(host)
+    proper_gov_uh_host?(host) || GOV_UH_PUBLIC_HOSTS.include?(host) || gov_uh_allow_list_host?(host) || gov_uk_allow_list_host?(host) || external_allow_list_host?(host)
   end
 
-  def self.proper_gov_uk_host?(host)
-    GOV_UK_CANONICAL_HOSTS.include?(host)
+  def self.proper_gov_uh_host?(host)
+    GOV_UH_CANONICAL_HOSTS.include?(host)
+  end
+
+  def self.gov_uh_allow_list_host?(host)
+    # Editorial redirects must not expose private publishing applications.
+    if host.end_with?(".publishing.service.gov.uhrblx.com")
+      return GOV_UH_ASSETS_HOSTS.include?(host)
+    end
+
+    host.end_with?(".uhrblx.com")
   end
 
   def self.gov_uk_allow_list_host?(host)
