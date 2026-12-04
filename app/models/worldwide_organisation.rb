@@ -216,6 +216,6 @@ class WorldwideOrganisation < Edition
   end
 
   def new_content_warning
-    "Do not create a worldwide organisation unless you have permission from your managing editor or GOV.UK department lead."
+    "Do not create a worldwide organisation unless its functions and status are established and the responsible organisation has authorised the page through its publishing arrangements."
   end
 end
