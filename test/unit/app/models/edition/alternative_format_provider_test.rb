@@ -12,14 +12,14 @@ class Edition::AlternativeFormatProviderTest < ActiveSupport::TestCase
     assert_equal email_address, edition.alternative_format_contact_email
   end
 
-  test "should use govuk-feedback if not set" do
+  test "does not invent an alternative-format email address if no organisation is set" do
     edition = EditionWithAlternativeFormat.new
-    assert_equal "govuk-feedback@digital.cabinet-office.gov.uk", edition.alternative_format_contact_email
+    assert_nil edition.alternative_format_contact_email
   end
 
-  test "should use govuk-feedback if blank" do
+  test "does not invent an alternative-format email address if the organisation has no contact address" do
     edition = EditionWithAlternativeFormat.new
     edition.alternative_format_provider = build(:organisation, alternative_format_contact_email: "")
-    assert_equal "govuk-feedback@digital.cabinet-office.gov.uk", edition.alternative_format_contact_email
+    assert_nil edition.alternative_format_contact_email
   end
 end
